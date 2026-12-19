@@ -90,23 +90,19 @@ int main(void) {
 
     initial_loss /= n_samples;
 
-    // Training
     for (int epoch = 0; epoch < 100; epoch++) {
         for (int i = 0; i < n_samples; i++) {
-            double y_prediction =
-                forward_propagation(x[i], w, b, n_features);
+            double y_prediction = forward_propagation(x[i], w, b, n_features);
 
             backpropagation(x[i], y_prediction, y_expected[i], dL_dw, &dL_db, n_features);
             gradient_descent(w, &b, dL_dw, dL_db, learning_rate, n_features);
         }
     }
 
-    // Final evaluation
     double final_loss = 0.0;
 
     for (int i = 0; i < n_samples; i++) {
-        double y_prediction_new =
-            forward_propagation(x[i], w, b, n_features);
+        double y_prediction_new = forward_propagation(x[i], w, b, n_features);
 
         final_loss += loss_function(y_prediction_new, y_expected[i]);
 
